@@ -23,12 +23,39 @@ class _ArticleCourseState extends State<ArticleCourse> {
     return InkWell(
       onTap: () {
         Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => DetailArticle(
-              nomArticle: widget.nomArticle,
-              prix: widget.prix,
-              imageUrl: widget.imageUrl,
-            ),
+          PageRouteBuilder(
+            transitionDuration: const Duration(milliseconds: 600),
+            pageBuilder: (context, animation, secondaryAnimation) {
+              return DetailArticle(
+                nomArticle: widget.nomArticle,
+                prix: widget.prix,
+                imageUrl: widget.imageUrl,
+              );
+            },
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              // Rotation de 0 à 180° (π radians) sur l'axe Y
+              final rotateAnim = Tween(begin: 0.0, end: 1.0).animate(animation);
+
+              return AnimatedBuilder(
+                animation: rotateAnim,
+                child: child,
+                builder: (context, child) {
+                  final angle = rotateAnim.value * 3.14159; // 0 → π
+
+                  // Pendant la 2e moitié de l'animation, on affiche déjà
+                  // le contenu final "à l'endroit" (sinon le texte apparaît en miroir)
+                  final isSecondHalf = rotateAnim.value > 0.5;
+
+                  return Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.identity()
+                      ..setEntry(3, 2, 0.001) // effet de perspective
+                      ..rotateY(isSecondHalf ? angle - 3.14159 : angle),
+                    child: isSecondHalf ? child : Container(color: Colors.transparent),
+                  );
+                },
+              );
+            },
           ),
         );
       },
