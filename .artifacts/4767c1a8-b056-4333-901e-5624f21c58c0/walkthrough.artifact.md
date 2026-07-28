@@ -1,24 +1,30 @@
-# Réorganisation de la Page Profil et Test Unsplash
+# Enrichissement de la Liste de Courses
 
-Le fichier `contenu_page_profil.dart` a été intégralement réécrit pour corriger les erreurs de structure et tester efficacement le `loadingBuilder`.
+La liste de courses est désormais beaucoup plus visuelle avec l'ajout d'images pour chaque produit et une liste considérablement étendue.
 
 ## Changements effectués
 
-### [contenu_page_profil.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/page/contenu_page_profil.dart)
+### [article_course.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/article_course.dart)
+- **Support des images** : Le widget accepte maintenant une `imageUrl`.
+- **Nouveau Design** : Ajout d'une vignette ronde à gauche de chaque article et d'un effet d'ombre pour un rendu plus moderne.
 
-- **Correction de la Structure** : Rétablissement de la hiérarchie correcte des widgets `Column` et `Scaffold`. Les erreurs de crochets orphelins ont été supprimées.
-- **Image Haute Définition** : Utilisation d'une image Unsplash de 2000px de large. Sa taille importante garantit un temps de téléchargement visible, ce qui permet au `CircularProgressIndicator` de s'afficher.
-- **loadingBuilder Optimisé** : L'indicateur de progression utilise désormais `loadingProgress.expectedTotalBytes` pour afficher une barre de progression réelle (ou indéterminée si la taille est inconnue).
-- **Stylisation et Nettoyage** :
-    - Ajout de `const` pour améliorer les performances.
-    - Utilisation de `Theme.of(context).colorScheme.inversePrimary` pour l'AppBar.
-    - Espacements harmonisés avec `SizedBox`.
+### [detail_article.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/detail_article.dart)
+- **Affichage grand format** : La photo de l'article est affichée en haut de la page de détail pour une meilleure visibilité.
+- **Mise en page épurée** : Les informations sont présentées dans une carte centrale.
+
+### [page_liste_courses.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/pages/page_liste_courses.dart)
+- **Extension de la liste** : 9 nouveaux articles ont été ajoutés (Parfum, Aspirateur, Chaussures, etc.).
+- **Utilisation de ListView** : Pour gérer la longue liste d'articles de manière fluide, j'ai remplacé la `Column` par un `ListView.builder`.
+- **Photos Unsplash** : Chaque article dispose d'une photo d'illustration haute qualité.
 
 > [!TIP]
-> Si l'image se charge toujours trop vite, vous pouvez changer le paramètre `w=2000` dans l'URL par `w=5000` (attention à la consommation de données).
+> Vous pouvez maintenant cliquer sur n'importe quel nouvel article (comme la Télévision ou le Casque audio) pour voir sa photo en grand dans la page de détail.
 
-## Résultat attendu
-
-1. Au lancement, un cercle de chargement violet apparaît au centre de l'emplacement de l'image.
-2. La progression se remplit au fur et à mesure du téléchargement.
-3. L'image finale apparaît avec des bords arrondis (cercle).
+## Articles ajoutés
+| Article | Prix |
+| :--- | :--- |
+| Parfum | 75.00 € |
+| Aspirateur | 199.99 € |
+| Chaussures | 89.90 € |
+| Télévision | 499.00 € |
+| ... et plus | |

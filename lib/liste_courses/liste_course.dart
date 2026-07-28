@@ -1,4 +1,4 @@
-import 'package:click_app/page/page_meteo.dart';
+import 'package:click_app/liste_courses/pages/page_liste_courses.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,7 +11,7 @@ class ListeCourses extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Carte profil',
+      title: 'Liste des courses',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),

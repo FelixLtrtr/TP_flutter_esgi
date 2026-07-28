@@ -1,26 +1,38 @@
-# Réarrangement et intégration d'Unsplash dans ContenuPageProfil
+# Ajout de photos et de nouveaux articles à la liste de courses
 
-Ce plan vise à corriger les erreurs de syntaxe dans `contenu_page_profil.dart`, à réorganiser le code pour une meilleure lisibilité, et à intégrer une image haute résolution d'Unsplash pour tester le `loadingBuilder`.
+L'objectif est d'enrichir la liste de courses en ajoutant des images pour chaque article et en complétant la liste avec les nouveaux produits demandés.
 
 ## Changements proposés
 
-### [Widget] ContenuPageProfil
+### [Widget] ArticleCourse
+#### [MODIFY] [article_course.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/article_course.dart)
+- Ajouter un champ `imageUrl` à la classe `ArticleCourse`.
+- Modifier le `Row` pour inclure un widget `Image.network` affichant la photo de l'article.
+- Passer l'`imageUrl` au widget `DetailArticle` lors de la navigation.
 
-#### [MODIFY] [contenu_page_profil.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/page/contenu_page_profil.dart)
+### [Widget] DetailArticle
+#### [MODIFY] [detail_article.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/detail_article.dart)
+- Ajouter un champ `imageUrl` à la classe `DetailArticle`.
+- Afficher l'image dans la vue de détail pour une meilleure présentation.
 
-- **Correction de la syntaxe** : Le fichier actuel présente des crochets mal placés dans la liste des `children` de la `Column`.
-- **Intégration d'Unsplash** : Utilisation d'une URL Unsplash (`https://images.unsplash.com/photo-...`) avec des paramètres de taille élevée pour forcer un temps de téléchargement et ainsi voir le `CircularProgressIndicator`.
-- **Réorganisation** : Séparation logique des sections (Photo, Infos, Icônes, Badge de vérification) avec des commentaires clairs.
-- **Stylisation** : Utilisation de constantes `const` là où c'est possible pour optimiser les performances.
-
-## Détails de l'URL Unsplash pour le test
-
-J'utiliserai l'URL suivante qui pointe vers une image de nature haute résolution :
-`https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2000`
+### [Page] PageListeCourses
+#### [MODIFY] [page_liste_courses.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/pages/page_liste_courses.dart)
+- Mettre à jour les articles existants avec des URLs d'images.
+- Ajouter les nouveaux articles demandés :
+    - Parfum
+    - Aspirateur
+    - Beurre
+    - Oeufs
+    - Liquide vaisselle
+    - Chaussures
+    - T-shirts
+    - Télévision
+    - Casque audio
+- Mettre à jour `_listeDeCourses` pour inclure tous ces nouveaux articles.
 
 ## Plan de vérification
 
-### Vérification Manuelle
-- Vérifier que le code compile sans erreur.
-- Observer le `CircularProgressIndicator` lors du premier chargement de l'image.
-- Vérifier que l'image s'affiche bien dans un cercle parfait.
+### Manuel
+- Lancer l'application et vérifier que chaque article de la liste possède une icône/image.
+- Cliquer sur un article pour vérifier que l'image s'affiche également dans la page de détail.
+- Faire défiler la liste pour s'assurer que tous les nouveaux articles sont présents.

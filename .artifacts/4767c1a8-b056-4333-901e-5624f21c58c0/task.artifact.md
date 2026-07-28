@@ -1,5 +1,4 @@
-- [x] Réorganiser `contenu_page_profil.dart`
-    - [x] Corriger les erreurs de syntaxe (crochets et virgules)
-    - [x] Intégrer l'URL Unsplash haute résolution
-    - [x] Nettoyer et structurer le code
-- [x] Vérifier la compilation et le rendu (Analyse statique OK)
+- [x] Mettre à jour `ArticleCourse` pour accepter `imageUrl`
+- [x] Mettre à jour `DetailArticle` pour afficher `imageUrl`
+- [x] Ajouter les nouveaux articles avec images dans `PageListeCourses`
+- [x] Vérifier la cohérence de la navigation
