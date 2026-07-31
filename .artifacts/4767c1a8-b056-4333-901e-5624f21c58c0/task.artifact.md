@@ -1,4 +1,3 @@
-- [x] Mettre à jour `ArticleCourse` pour accepter `imageUrl`
-- [x] Mettre à jour `DetailArticle` pour afficher `imageUrl`
-- [x] Ajouter les nouveaux articles avec images dans `PageListeCourses`
-- [x] Vérifier la cohérence de la navigation
+- [/] Adapter `CourseGravity` pour l'effet d'empilement
+- [ ] Mettre à jour `PageListeCourses` pour passer l'index
+- [ ] Vérifier le rendu visuel

@@ -1,30 +1,36 @@
-# Enrichissement de la Liste de Courses
+# Animation de gravité en cascade sur la liste de courses
 
-La liste de courses est désormais beaucoup plus visuelle avec l'ajout d'images pour chaque produit et une liste considérablement étendue.
+La liste de courses dispose désormais d'un effet d'entrée dynamique : les articles tombent du haut de l'écran avec une simulation physique de gravité, créant une cascade visuelle élégante.
 
-## Changements effectués
+## Modifications apportées
 
-### [article_course.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/article_course.dart)
-- **Support des images** : Le widget accepte maintenant une `imageUrl`.
-- **Nouveau Design** : Ajout d'une vignette ronde à gauche de chaque article et d'un effet d'ombre pour un rendu plus moderne.
+### [gravity_style.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/gravity_style.dart)
 
-### [detail_article.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/detail_article.dart)
-- **Affichage grand format** : La photo de l'article est affichée en haut de la page de détail pour une meilleure visibilité.
-- **Mise en page épurée** : Les informations sont présentées dans une carte centrale.
+- **Composant d'Animation** : Le widget a été transformé pour être utilisé comme un conteneur d'animation (`wrapper`).
+- **Physique Réelle** : Utilisation de `GravitySimulation` de Flutter pour calculer une trajectoire de chute naturelle (accélération constante).
+- **Positionnement Dynamique** : Les articles commencent à -500 pixels (hors écran) et tombent jusqu'à leur position finale (`offset 0`) via un `Transform.translate`.
+- **Gestion du Délai** : Ajout d'une propriété `delay` pour permettre l'effet de cascade.
 
 ### [page_liste_courses.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/pages/page_liste_courses.dart)
-- **Extension de la liste** : 9 nouveaux articles ont été ajoutés (Parfum, Aspirateur, Chaussures, etc.).
-- **Utilisation de ListView** : Pour gérer la longue liste d'articles de manière fluide, j'ai remplacé la `Column` par un `ListView.builder`.
-- **Photos Unsplash** : Chaque article dispose d'une photo d'illustration haute qualité.
 
-> [!TIP]
-> Vous pouvez maintenant cliquer sur n'importe quel nouvel article (comme la Télévision ou le Casque audio) pour voir sa photo en grand dans la page de détail.
+- **Refactorisation** : Les données des articles sont maintenant stockées dans une liste d'objets simple pour faciliter la génération des widgets.
+- **Effet Cascade** : Chaque article reçoit un délai de `index * 100ms`, ce qui fait que le premier tombe immédiatement, le second 100ms plus tard, et ainsi de loin.
+- **Optimisation** : Utilisation de `ValueKey` pour s'assurer que Flutter gère correctement l'état des animations lors du défilement.
 
-## Articles ajoutés
-| Article | Prix |
-| :--- | :--- |
-| Parfum | 75.00 € |
-| Aspirateur | 199.99 € |
-| Chaussures | 89.90 € |
-| Télévision | 499.00 € |
-| ... et plus | |
+```dart
+// Exemple de l'effet dans la liste
+CourseGravity(
+  nomArticle: data['nom'],
+  delay: Duration(milliseconds: index * 100), // L'astuce pour la cascade
+  child: ...
+)
+```
+
+## Vérification
+
+1. Au chargement de la page, les articles ne sont pas visibles.
+2. Ils apparaissent en tombant du haut de l'écran les uns après les autres.
+3. L'animation est fluide et respecte les lois de la physique (accélération progressive).
+
+> [!NOTE]
+> La simulation de gravité donne un aspect plus "organique" qu'une simple animation linéaire ou courbe standard.

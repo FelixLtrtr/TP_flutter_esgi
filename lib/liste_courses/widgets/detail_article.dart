@@ -17,7 +17,7 @@ class DetailArticle extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(nomArticle),
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.black,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -64,16 +64,17 @@ class DetailArticle extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 26,
                               fontWeight: FontWeight.bold,
-                              color: Colors.green,
+                              color: Colors.deepOrange,
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 30),
                       ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: (
+                            ) => Navigator.pop(context),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
+                          backgroundColor: Color(0xFF451301),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
                         ),

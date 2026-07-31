@@ -18,13 +18,26 @@ class ArticleCourse extends StatefulWidget {
 }
 
 class _ArticleCourseState extends State<ArticleCourse> {
+
+  bool _touched = false;
+
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
+    return GestureDetector(
+      onTap: () async {
+        setState(() {
+          _touched = true; // déclenche l'animation du borderRadius
+        });
+
+        // On attend la fin de l'animation avant de changer de page
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        if (!mounted) return; // sécurité si le widget a été détruit entre temps
+
         Navigator.of(context).push(
           PageRouteBuilder(
-            transitionDuration: const Duration(milliseconds: 600),
+            transitionDuration: const Duration(milliseconds: 800),
+            reverseTransitionDuration: const Duration(milliseconds: 800),
             pageBuilder: (context, animation, secondaryAnimation) {
               return DetailArticle(
                 nomArticle: widget.nomArticle,
@@ -33,23 +46,17 @@ class _ArticleCourseState extends State<ArticleCourse> {
               );
             },
             transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              // Rotation de 0 à 180° (π radians) sur l'axe Y
               final rotateAnim = Tween(begin: 0.0, end: 1.0).animate(animation);
-
               return AnimatedBuilder(
                 animation: rotateAnim,
                 child: child,
                 builder: (context, child) {
-                  final angle = rotateAnim.value * 3.14159; // 0 → π
-
-                  // Pendant la 2e moitié de l'animation, on affiche déjà
-                  // le contenu final "à l'endroit" (sinon le texte apparaît en miroir)
+                  final angle = rotateAnim.value * 3 * 3.14159;
                   final isSecondHalf = rotateAnim.value > 0.5;
-
                   return Transform(
                     alignment: Alignment.center,
                     transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.001) // effet de perspective
+                      ..setEntry(3, 2, 0.001)
                       ..rotateY(isSecondHalf ? angle - 3.14159 : angle),
                     child: isSecondHalf ? child : Container(color: Colors.transparent),
                   );
@@ -58,26 +65,25 @@ class _ArticleCourseState extends State<ArticleCourse> {
             },
           ),
         );
+
+        // Remet _touched à false pour que la carte reprenne sa forme initiale
+        // au retour sur cette page
+        setState(() {
+          _touched = false;
+        });
       },
-      borderRadius: BorderRadius.circular(15),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 10.0),
-        child: Container(
-          padding: const EdgeInsets.all(12.0),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(15.0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                spreadRadius: 1,
-                blurRadius: 5,
-                offset: const Offset(0, 3),
-              ),
-            ],
-            border: Border.all(color: Colors.green.shade200),
-          ),
-          child: Row(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+          color: Color(0xFF752103),
+          border: Border.all(color: Colors.orange),
+          borderRadius: BorderRadius.circular(_touched ? 30.0 : 8.0),
+        ),
+        height: _touched ? 100 : 80,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Image de l'article
               ClipRRect(
@@ -88,7 +94,7 @@ class _ArticleCourseState extends State<ArticleCourse> {
                   height: 60,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.shopping_cart, size: 40, color: Colors.grey),
+                  const Icon(Icons.shopping_cart, size: 40, color: Colors.grey),
                 ),
               ),
               const SizedBox(width: 15),
@@ -96,7 +102,11 @@ class _ArticleCourseState extends State<ArticleCourse> {
               Expanded(
                 child: Text(
                   widget.nomArticle,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                  ),
                 ),
               ),
               // Prix
@@ -105,11 +115,10 @@ class _ArticleCourseState extends State<ArticleCourse> {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
-                  color: Colors.green,
+                  color: Colors.white,
                 ),
               ),
-            ],
-          ),
+            ]
         ),
       ),
     );

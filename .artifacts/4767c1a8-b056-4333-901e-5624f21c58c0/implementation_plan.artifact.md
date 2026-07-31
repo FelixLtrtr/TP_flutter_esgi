@@ -1,38 +1,28 @@
-# Ajout de photos et de nouveaux articles à la liste de courses
+# Implémentation de l'effet de gravité sur la liste de courses
 
-L'objectif est d'enrichir la liste de courses en ajoutant des images pour chaque article et en complétant la liste avec les nouveaux produits demandés.
+L'objectif est de faire "tomber" les articles de la liste de courses depuis le haut de l'écran vers leur position finale lorsqu'ils apparaissent, en utilisant une simulation physique de gravité.
 
 ## Changements proposés
 
-### [Widget] ArticleCourse
-#### [MODIFY] [article_course.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/article_course.dart)
-- Ajouter un champ `imageUrl` à la classe `ArticleCourse`.
-- Modifier le `Row` pour inclure un widget `Image.network` affichant la photo de l'article.
-- Passer l'`imageUrl` au widget `DetailArticle` lors de la navigation.
-
-### [Widget] DetailArticle
-#### [MODIFY] [detail_article.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/detail_article.dart)
-- Ajouter un champ `imageUrl` à la classe `DetailArticle`.
-- Afficher l'image dans la vue de détail pour une meilleure présentation.
+### [Widget] CourseGravity
+#### [MODIFY] [gravity_style.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/widgets/gravity_style.dart)
+- Supprimer le `Scaffold` et la `Stack` qui empêchent le widget d'être utilisé correctement dans une liste.
+- Ajouter un paramètre `delay` pour décaler l'entrée de chaque article.
+- Utiliser `Transform.translate` pour animer la position verticale.
+- Lancer l'animation automatiquement après le délai spécifié dans `initState`.
+- Utiliser `GravitySimulation` pour calculer la trajectoire de "chute".
 
 ### [Page] PageListeCourses
 #### [MODIFY] [page_liste_courses.dart](file:///home/letertre/Bureau/ESGI/M1 AL/T3/Introduction%20%C3%A0%20Flutter/click_app/lib/liste_courses/pages/page_liste_courses.dart)
-- Mettre à jour les articles existants avec des URLs d'images.
-- Ajouter les nouveaux articles demandés :
-    - Parfum
-    - Aspirateur
-    - Beurre
-    - Oeufs
-    - Liquide vaisselle
-    - Chaussures
-    - T-shirts
-    - Télévision
-    - Casque audio
-- Mettre à jour `_listeDeCourses` pour inclure tous ces nouveaux articles.
+- Modifier la création de la liste pour passer un délai croissant basé sur l'index de l'article (ex: `index * 100ms`).
+- S'assurer que les articles sont bien rendus via le widget `CourseGravity`.
+
+## Détails de l'animation
+- Chaque article commencera à une position `Y` négative (hors écran ou au-dessus de sa position cible).
+- La simulation de gravité l'amènera à sa position finale (`offset: 0`).
+- L'effet sera déclenché séquentiellement pour créer une cascade visuelle.
 
 ## Plan de vérification
-
 ### Manuel
-- Lancer l'application et vérifier que chaque article de la liste possède une icône/image.
-- Cliquer sur un article pour vérifier que l'image s'affiche également dans la page de détail.
-- Faire défiler la liste pour s'assurer que tous les nouveaux articles sont présents.
+- Ouvrir la liste de courses.
+- Observer les articles tomber un par un depuis le haut vers leur place dans la liste.
