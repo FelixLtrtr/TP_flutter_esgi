@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../page/carte_personnage.dart';
+import 'pages/carte_personnage.dart';
 
 void main() {
   runApp(const MyApp());

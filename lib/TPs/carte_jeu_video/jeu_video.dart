@@ -1,4 +1,4 @@
-import 'package:click_app/page/page_jeu_video.dart';
+import 'package:click_app/TPs/carte_jeu_video/widgets/page_jeu_video.dart';
 import 'package:flutter/material.dart';
 
 void main() {

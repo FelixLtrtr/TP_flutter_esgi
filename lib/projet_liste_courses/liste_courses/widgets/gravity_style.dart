@@ -1,6 +1,7 @@
-import 'package:click_app/liste_courses/widgets/article_course.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+
+import 'article_course.dart';
 
 class CourseGravity extends StatefulWidget {
   const CourseGravity({

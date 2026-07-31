@@ -1,4 +1,4 @@
-import 'package:click_app/page/contenu_page_profil.dart';
+import 'package:click_app/TPs/page_profil/pages/contenu_page_profil.dart';
 import 'package:flutter/material.dart';
 
 void main() {

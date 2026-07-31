@@ -1,5 +1,6 @@
-import 'package:click_app/widget/profile_card.dart';
 import 'package:flutter/material.dart';
+
+import '../widgets/profile_card.dart';
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});

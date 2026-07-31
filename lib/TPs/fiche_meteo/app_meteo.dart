@@ -1,4 +1,4 @@
-import 'package:click_app/page/page_meteo.dart';
+import 'package:click_app/TPs/fiche_meteo/pages/page_meteo.dart';
 import 'package:flutter/material.dart';
 
 void main() {

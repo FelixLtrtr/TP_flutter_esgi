@@ -1,5 +1,6 @@
-import 'package:click_app/widget/stats_meteo.dart';
 import 'package:flutter/material.dart';
+
+import '../widgets/stats_meteo.dart';
 
 class PageMeteo extends StatefulWidget {
   const PageMeteo({super.key, required this.title});

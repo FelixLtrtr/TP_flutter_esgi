@@ -1,4 +1,4 @@
-import 'package:click_app/liste_courses/pages/page_liste_courses.dart';
+import 'package:click_app/projet_liste_courses/liste_courses/pages/page_liste_courses.dart';
 import 'package:flutter/material.dart';
 
 void main() {

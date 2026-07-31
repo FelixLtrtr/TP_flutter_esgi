@@ -1,5 +1,6 @@
-import 'package:click_app/liste_courses/widgets/gravity_style.dart';
 import 'package:flutter/material.dart';
+
+import '../widgets/gravity_style.dart';
 
 class PageListeCourses extends StatefulWidget {
   const PageListeCourses({super.key, required this.title});

@@ -1,6 +1,6 @@
-import 'package:click_app/widget/article_1.dart';
-import 'package:click_app/widget/article_2.dart';
-import 'package:click_app/widget/article_3.dart';
+import 'package:click_app/TPs/app_3_carte_produit/widgets/article_1.dart';
+import 'package:click_app/TPs/app_3_carte_produit/widgets/article_2.dart';
+import 'package:click_app/TPs/app_3_carte_produit/widgets/article_3.dart';
 import 'package:flutter/material.dart';
 
 void main() {
